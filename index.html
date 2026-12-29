@@ -307,6 +307,9 @@ body.book-mode .book-pager { display: flex; }
 .muted-sm, .muted-cell { font-size: 11.5px; color: var(--muted); }
 .logic-table td { vertical-align: top; line-height: 1.6; }
 .logic-table .col-concept { font-weight: 600; color: var(--teal); white-space: nowrap; }
+.logic-list { margin: 0; padding-left: 1.3em; }
+.logic-list li { margin-bottom: 3px; }
+.logic-list li:last-child { margin-bottom: 0; }
 .logic-note {
   margin-top: 10px;
   padding: 8px 12px;
@@ -1155,37 +1158,88 @@ details[open] summary::before { content: "− "; }
             <tr>
               <td class="col-concept">线性子空间<br>$W\subseteq V$</td>
               <td>沿用 $V$ 的加法与数乘，自身构成线性空间。</td>
-              <td>$W\neq\varnothing$，且 $\forall k,l\in\mathbb{F},\,\alpha,\beta\in W$ 有 $k\alpha+l\beta\in W$（非空且对线性组合封闭）。</td>
-              <td>$N(A)$、$R(A)$、$\operatorname{span}\{\alpha_i\}$、$W_1\cap W_2$、$W_1+W_2$、$W^\perp$ 必为子空间。</td>
-              <td>必含母空间零元 $\theta$（排除法第一步）；$\dim W\le\dim V$；$\dim(W_1+W_2)+\dim(W_1\cap W_2)=\dim W_1+\dim W_2$。</td>
+              <td><ol class="logic-list">
+                <li>$W\neq\varnothing$；</li>
+                <li>$\forall k,l\in\mathbb{F},\,\alpha,\beta\in W$，有 $k\alpha+l\beta\in W$（对线性组合封闭）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$N(A)$、$R(A)$、$\operatorname{span}\{\alpha_i\}$ 必为子空间；</li>
+                <li>子空间的交 $W_1\cap W_2$、和 $W_1+W_2$ 及正交补 $W^\perp$ 必为子空间。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>必含母空间零元 $\theta$（排除法第一步）；</li>
+                <li>$\dim W\le\dim V$；</li>
+                <li>维数公式：$\dim(W_1+W_2)+\dim(W_1\cap W_2)=\dim W_1+\dim W_2$。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">基与维数<br>$\dim V=n$</td>
               <td>$\alpha_1,\dots,\alpha_n$ 线性无关，且可线性表出 $V$ 中任一向量。</td>
-              <td>线性无关且极大 $\iff$ 生成 $V$ 且极小 $\iff V$ 中任一向量可被其唯一线性表出。</td>
-              <td>已知 $\dim V=n$ 时，任取 $n$ 个线性无关向量（或 $n$ 个生成向量）必为基。</td>
-              <td>不同基由可逆过渡阵 $P$ 联系，坐标变换 $x=Px'$；任一线性无关组可扩充为基。</td>
+              <td><ol class="logic-list">
+                <li>线性无关且极大；</li>
+                <li>生成 $V$ 且极小；</li>
+                <li>$V$ 中任一向量可被其唯一线性表出。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>已知 $\dim V=n$ 时，任取 $n$ 个线性无关向量必为基；</li>
+                <li>已知 $\dim V=n$ 时，任取 $n$ 个生成向量必为基。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>不同基由可逆过渡阵 $P$ 联系，坐标变换 $x=Px'$；</li>
+                <li>基扩充定理：任一线性无关组可扩充为 $V$ 的基。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">内积与正定阵<br>$\langle\alpha,\beta\rangle$</td>
               <td>满足共轭对称、第一变元线性、正定性（$\langle\alpha,\alpha\rangle\ge 0$，等号 $\iff\alpha=\theta$）。</td>
-              <td>$\langle\alpha,\beta\rangle=y^H Gx$ 为内积 $\iff G$ 为 Hermite 正定阵 $\iff G^H=G$ 且顺序主子式全 $\gt 0 \iff G^H=G$ 且特征值全 $\gt 0 \iff \exists$ 可逆阵 $C$ 使 $G=C^H C$。</td>
-              <td>$A$ 列满秩 $\implies A^H A$ 正定；Hermite 阵主对角元全 $\gt 0$ 且严格对角占优 $\implies$ 正定。</td>
-              <td>Cauchy-Schwarz 不等式 $|\langle\alpha,\beta\rangle|\le\|\alpha\|\|\beta\|$；诱导长度满足三角不等式与平行四边形公式。</td>
+              <td><ol class="logic-list">
+                <li>$\langle\alpha,\beta\rangle=y^H Gx$ 为内积 $\iff G$ 为 Hermite 正定阵；</li>
+                <li>$G^H=G$ 且顺序主子式全 $\gt 0$；</li>
+                <li>$G^H=G$ 且特征值全 $\gt 0$；</li>
+                <li>$\exists$ 可逆阵 $C$ 使 $G=C^H C$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$A$ 列满秩 $\implies A^H A$ 正定；</li>
+                <li>Hermite 阵主对角元全 $\gt 0$ 且严格对角占优 $\implies$ 正定。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>Cauchy-Schwarz 不等式：$|\langle\alpha,\beta\rangle|\le\|\alpha\|\|\beta\|$；</li>
+                <li>诱导长度满足三角不等式与平行四边形公式。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">正交向量组</td>
               <td>两两正交（$\langle\alpha_i,\alpha_j\rangle=0,\,i\neq j$）的非零向量组。</td>
-              <td>组内非零且 Gram 矩阵 $G=(\langle\alpha_j,\alpha_i\rangle)$ 为对角阵（标准正交组 $\iff G=I$）。</td>
-              <td>正规/Hermite 阵不同特征值对应的特征向量必正交；Gram-Schmidt 可将无关组标准正交化。</td>
-              <td>正交向量组必线性无关（反之不成立）；标准正交基下坐标 $c_i=\langle x,e_i\rangle$，勾股定理成立。</td>
+              <td><ol class="logic-list">
+                <li>组内非零且 Gram 矩阵 $G=(\langle\alpha_j,\alpha_i\rangle)$ 为对角阵；</li>
+                <li>为标准正交组 $\iff G=I$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>正规/Hermite 阵不同特征值对应的特征向量必正交；</li>
+                <li>Gram-Schmidt 可将任意线性无关组化为标准正交组。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>正交向量组必线性无关（反之不成立）；</li>
+                <li>标准正交基下坐标 $c_i=\langle x,e_i\rangle$，勾股定理成立。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">直和<br>$W_1\dot{+}W_2$</td>
               <td>$W_1+W_2$ 中任一向量分解为 $w_1+w_2$ 的方式唯一。</td>
-              <td>$W_1\cap W_2=\{\theta\} \iff \theta$ 分解唯一 $\iff \dim(W_1+W_2)=\dim W_1+\dim W_2 \iff$ 各自基合并仍线性无关。</td>
-              <td>$W_1\perp W_2 \implies$ 必为正交直和；特别地 $V=W\dot{+}W^\perp$，$\mathbb{C}^n=N(A)\dot{+}R(A^H)$。</td>
-              <td>沿 $W_2$ 到 $W_1$ 的投影是唯一幂等线性变换；若 $W_2=W_1^\perp$，则为正交投影（距离最近）。</td>
+              <td><ol class="logic-list">
+                <li>$W_1\cap W_2=\{\theta\}$；</li>
+                <li>零向量 $\theta$ 的分解唯一；</li>
+                <li>$\dim(W_1+W_2)=\dim W_1+\dim W_2$；</li>
+                <li>$W_1,W_2$ 各自基合并后仍线性无关。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$W_1\perp W_2 \implies W_1+W_2$ 必为正交直和；</li>
+                <li>特别地 $V=W\dot{+}W^\perp$，$\mathbb{C}^n=N(A)\dot{+}R(A^H)$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>沿 $W_2$ 到 $W_1$ 的投影是唯一幂等线性变换；</li>
+                <li>若 $W_2=W_1^\perp$，则为正交投影（距离最近）。</li>
+              </ol></td>
             </tr>
 
             <tr class="ch-band-row">
@@ -1194,30 +1248,75 @@ details[open] summary::before { content: "− "; }
             <tr>
               <td class="col-concept">单射线性映射</td>
               <td>$T(\alpha)=T(\beta)\implies\alpha=\beta$。</td>
-              <td>$\ker(T)=\{\theta\} \iff \operatorname{rank}(T)=\dim V \iff T$ 将线性无关组映为线性无关组 $\iff$ 矩阵表示 $A$ 列满秩。</td>
-              <td>$\dim V=\dim W$ 时满射 $\implies$ 单射；矩阵 $A$ 有左逆 $\implies T$ 单射。</td>
-              <td>$\dim V\le\dim W$；保持向量组的线性无关性。</td>
+              <td><ol class="logic-list">
+                <li>$\ker(T)=\{\theta\}$；</li>
+                <li>$\operatorname{rank}(T)=\dim V$；</li>
+                <li>$T$ 将线性无关组映为线性无关组；</li>
+                <li>矩阵表示 $A$ 列满秩。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$\dim V=\dim W$ 时，满射 $\implies$ 单射；</li>
+                <li>矩阵表示 $A$ 有左逆 $\implies T$ 单射。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$\dim V\le\dim W$；</li>
+                <li>保持向量组的线性无关性。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">同构映射<br>$V\cong W$</td>
               <td>双射（既单又满）的线性映射 $T:V\to W$。</td>
-              <td>同数域有限维空间 $V\cong W \iff \dim V=\dim W$；$T$ 为同构 $\iff$ 矩阵 $A$ 可逆 $\iff T$ 将基映为基。</td>
-              <td>已知 $\dim V=\dim W$ 时，只需证单射（$\ker(T)=\{\theta\}$）或满射之一。</td>
-              <td>保持一切线性结构（相关性、维数、直和）；$n$ 维复空间均同构于 $\mathbb{C}^n$。</td>
+              <td><ol class="logic-list">
+                <li>同数域有限维空间 $V\cong W \iff \dim V=\dim W$；</li>
+                <li>$T$ 为同构 $\iff$ 矩阵表示 $A$ 可逆；</li>
+                <li>$T$ 将 $V$ 的基映为 $W$ 的基。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>已知 $\dim V=\dim W$ 时，只需证单射（$\ker(T)=\{\theta\}$）；</li>
+                <li>或只需证满射（$\operatorname{rank}(T)=\dim W$）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>保持一切线性结构（相关性、维数、直和）；</li>
+                <li>$n$ 维复空间均同构于 $\mathbb{C}^n$。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">特征值与<br>特征向量</td>
               <td>存在非零向量 $x$ 使 $Ax=\lambda x$（$A\in\mathbb{C}^{n\times n}$）。</td>
-              <td>$\lambda$ 为特征值 $\iff \det(\lambda I-A)=0 \iff \lambda I-A$ 奇异 $\iff \ker(\lambda I-A)\neq\{\theta\}$。</td>
-              <td>三角阵主对角元即特征值；$A$ 奇异 $\implies 0$ 是特征值；$f(A)=O \implies \lambda$ 必满足 $f(\lambda)=0$。</td>
-              <td>不同特征值的特征向量线性无关；几何重数 $\le$ 代数重数；$\sum\lambda_i=\operatorname{tr}(A)$，$\prod\lambda_i=\det(A)$；相似不变。</td>
+              <td><ol class="logic-list">
+                <li>$\det(\lambda I-A)=0$；</li>
+                <li>$\lambda I-A$ 奇异；</li>
+                <li>$\ker(\lambda I-A)\neq\{\theta\}$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>三角阵主对角元即特征值；</li>
+                <li>$A$ 奇异 $\implies 0$ 是特征值；</li>
+                <li>$f(A)=O \implies$ 特征值 $\lambda$ 必满足 $f(\lambda)=0$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>不同特征值的特征向量线性无关；</li>
+                <li>几何重数 $\le$ 代数重数；</li>
+                <li>$\sum\lambda_i=\operatorname{tr}(A)$，$\prod\lambda_i=\det(A)$；</li>
+                <li>相似矩阵特征值相同。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">酉变换 /<br>酉矩阵 $U$</td>
               <td>保内积变换 $\langle T\alpha,T\beta\rangle=\langle\alpha,\beta\rangle$；矩阵 $U^H U=I$（实情形 $Q^T Q=I$）。</td>
-              <td>$U^H U=I \iff U U^H=I \iff U^{-1}=U^H \iff U$ 的列（或行）为标准正交基 $\iff \forall x,\,\|Ux\|_2=\|x\|_2$。</td>
-              <td>Givens 阵、Householder 阵 $I-2uu^H\,(\|u\|_2=1)$ 必为酉阵；酉阵乘积与逆仍为酉阵。</td>
-              <td>特征值模长 $|\lambda|=1$（实正交阵特征值可为复数，不必为 $\pm 1$）；$|\det U|=1$；必可酉相似对角化。</td>
+              <td><ol class="logic-list">
+                <li>$U^H U=I \iff U U^H=I \iff U^{-1}=U^H$；</li>
+                <li>$U$ 的列（或行）构成标准正交基；</li>
+                <li>$\forall x\in\mathbb{C}^n,\,\|Ux\|_2=\|x\|_2$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>Givens 旋转阵、Householder 反射阵 $I-2uu^H\,(\|u\|_2=1)$ 必为酉阵；</li>
+                <li>酉阵的乘积、逆、共轭转置仍为酉阵。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>特征值模长 $|\lambda|=1$（实正交阵特征值可为复数，不必为 $\pm 1$）；</li>
+                <li>$|\det U|=1$；</li>
+                <li>必可酉相似对角化。</li>
+              </ol></td>
             </tr>
 
             <tr class="ch-band-row">
@@ -1226,51 +1325,125 @@ details[open] summary::before { content: "− "; }
             <tr>
               <td class="col-concept">左逆与右逆</td>
               <td>$LA=I_n$（左逆）；$AR=I_m$（右逆）。</td>
-              <td>有左逆 $\iff \operatorname{rank}(A)=n$（列满秩）$\iff A^H A$ 可逆；有右逆 $\iff \operatorname{rank}(A)=m$（行满秩）$\iff A A^H$ 可逆。</td>
-              <td>列满秩时 $L=(A^H A)^{-1}A^H$ 为左逆；行满秩时 $R=A^H(A A^H)^{-1}$ 为右逆。</td>
-              <td>非方阵时若存在则不唯一；同时有左、右逆 $\iff A$ 为可逆方阵且 $L=R=A^{-1}$。</td>
+              <td><ol class="logic-list">
+                <li>有左逆 $\iff \operatorname{rank}(A)=n$（列满秩）$\iff A^H A$ 可逆；</li>
+                <li>有右逆 $\iff \operatorname{rank}(A)=m$（行满秩）$\iff A A^H$ 可逆。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>列满秩时，$L=(A^H A)^{-1}A^H$ 为一个左逆；</li>
+                <li>行满秩时，$R=A^H(A A^H)^{-1}$ 为一个右逆。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>非方阵时左逆/右逆若存在则不唯一；</li>
+                <li>同时有左、右逆 $\iff A$ 为可逆方阵且 $L=R=A^{-1}$。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">满秩分解 &amp;<br>QR 分解</td>
               <td>$A=FG$（$F$ 列满秩、$G$ 行满秩）；$A=QR$（$Q$ 酉阵或列标准正交，$R$ 上三角）。</td>
-              <td>非零矩阵均有满秩分解；方阵存在唯一正线上三角 QR 分解（$r_{ii}\gt 0$）$\iff A$ 可逆（一般列满秩矩阵的薄 QR 唯一）。</td>
-              <td>任意复方阵均存在 QR 分解（奇异时 $R$ 对角元含 $0$ 且不唯一）；行最简形法可直接构造 $A=FG$。</td>
-              <td>$X=G^H(GG^H)^{-1}(F^HF)^{-1}F^H$ 满足 $AXA=A$；列满秩时 $Q$ 前 $k$ 列与 $A$ 前 $k$ 列张成同空间。</td>
+              <td><ol class="logic-list">
+                <li>任意非零矩阵均有满秩分解；</li>
+                <li>方阵存在唯一正线上三角 QR 分解（$r_{ii}\gt 0$）$\iff A$ 可逆（列满秩矩阵的薄 QR 唯一）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>任意复方阵均存在 QR 分解（奇异时 $R$ 对角元含 $0$ 且不唯一）；</li>
+                <li>行最简形法可直接构造满秩分解 $A=FG$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$X=G^H(GG^H)^{-1}(F^HF)^{-1}F^H$ 满足 $AXA=A$；</li>
+                <li>列满秩时 $Q$ 前 $k$ 列与 $A$ 前 $k$ 列张成同空间。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">最小多项式<br>$m_A(\lambda)$</td>
               <td>首一、次数最低的满足 $m_A(A)=O$ 的多项式。</td>
-              <td>$f(A)=O \iff m_A(\lambda)\mid f(\lambda)$；$m_A(\lambda)=d_n(\lambda)=\prod(\lambda-\lambda_i)^{s_i}$（$s_i$ 为 $\lambda_i$ 最大 Jordan 块阶数）。</td>
-              <td>首一多项式 $g(\lambda)$ 满足 $g(A)=O$ 且其任何真因式均不零化 $A$（如次数等于互异特征值个数）$\implies m_A=g$。</td>
-              <td>唯一存在；与特征多项式 $\varphi_A(\lambda)$ 有相同互异根；相似矩阵的最小多项式相同。</td>
+              <td><ol class="logic-list">
+                <li>$f(A)=O \iff m_A(\lambda)\mid f(\lambda)$；</li>
+                <li>$m_A(\lambda)=d_n(\lambda)$（最后一个不变因子）；</li>
+                <li>$m_A(\lambda)=\prod(\lambda-\lambda_i)^{s_i}$（$s_i$ 为 $\lambda_i$ 最大 Jordan 块阶数）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>首一多项式 $g(\lambda)$ 满足 $g(A)=O$ 且无更低次因式零化 $A \implies m_A=g$；</li>
+                <li>特别地，$\deg g$ 等于互异特征值个数且 $g(A)=O \implies m_A=g$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>唯一存在；</li>
+                <li>与特征多项式 $\varphi_A(\lambda)$ 有相同互异根；</li>
+                <li>相似矩阵具有相同的最小多项式。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">单纯矩阵<br>（可对角化）</td>
               <td>存在可逆阵 $P$ 使 $P^{-1}AP=\Lambda$（对角阵）。</td>
-              <td>有 $n$ 个线性无关特征向量 $\iff$ 几何重数 = 代数重数 $\iff m_A(\lambda)$ 无重根 $\iff$ 初等因子全一次 $\iff$ Jordan 块全 1 阶。</td>
-              <td>有 $n$ 个互异特征值；或为正规阵（Hermite/反 Hermite/酉阵）；或存在无重根多项式 $f$ 使 $f(A)=O$（如 $A^2=A, A^k=I$）。</td>
-              <td>可作谱分解 $A=\sum\lambda_j E_j$，满足 $E_j^2=E_j,\,E_i E_j=O\,(i\neq j),\,\sum E_j=I$，且 $f(A)=\sum f(\lambda_j)E_j$。</td>
+              <td><ol class="logic-list">
+                <li>有 $n$ 个线性无关特征向量；</li>
+                <li>每个特征值的几何重数 = 代数重数；</li>
+                <li>$m_A(\lambda)$ 无重根；</li>
+                <li>初等因子全一次（Jordan 块全 1 阶）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>有 $n$ 个互异特征值；</li>
+                <li>为正规阵（含 Hermite、反 Hermite、酉阵）；</li>
+                <li>存在无重根多项式 $f$ 使 $f(A)=O$（如 $A^2=A,\,A^k=I$）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>可作谱分解 $A=\sum\lambda_j E_j$；</li>
+                <li>谱阵满足 $E_j^2=E_j,\,E_i E_j=O\,(i\neq j),\,\sum E_j=I$；</li>
+                <li>$f(A)=\sum f(\lambda_j)E_j$。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">正规矩阵</td>
               <td>满足 $A^H A=A A^H$ 的复方阵。</td>
-              <td>可酉相似对角化（$U^H A U=\Lambda$）$\iff$ 有 $n$ 个两两正交单位特征向量 $\iff$ 谱阵均为正交投影阵（$E_j^2=E_j=E_j^H$）。</td>
-              <td>Hermite 阵、反 Hermite 阵、酉阵、实对称/实反对称/实正交阵均为正规阵。</td>
-              <td>$\|Ax\|_2=\|A^H x\|_2$；不同特征值的特征向量正交；$\|A\|_2=\rho(A)$；上三角正规阵必为对角阵。</td>
+              <td><ol class="logic-list">
+                <li>可酉相似对角化（$U^H A U=\Lambda$）；</li>
+                <li>有 $n$ 个两两正交单位特征向量；</li>
+                <li>谱分解中谱阵均为正交投影阵（$E_j^2=E_j=E_j^H$）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>Hermite 阵、反 Hermite 阵、酉阵必为正规阵；</li>
+                <li>实对称、实反对称、实正交阵必为正规阵。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$\|Ax\|_2=\|A^H x\|_2$；</li>
+                <li>不同特征值的特征向量必正交；</li>
+                <li>$\|A\|_2=\rho(A)$；</li>
+                <li>上三角正规阵必为对角阵。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">幂等矩阵</td>
               <td>满足 $E^2=E$ 的方阵。</td>
-              <td>$(I-E)E=O \iff E$ 可对角化且特征值仅含 $0$ 或 $1$。</td>
-              <td>列满秩 $F$ 满足 $GF=I \implies FG$ 幂等；单纯矩阵的谱阵 $E_j$ 必幂等。</td>
-              <td>必为单纯矩阵；$\operatorname{rank}(E)=\operatorname{tr}(E)$；$\mathbb{C}^n=R(E)\dot{+}N(E)$ 且 $N(E)=R(I-E)$；若再加 $E^H=E$ 则为正交投影阵。</td>
+              <td><ol class="logic-list">
+                <li>$(I-E)E=O$；</li>
+                <li>可对角化且特征值仅含 $0$ 或 $1$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>列满秩 $F$ 满足 $GF=I \implies FG$ 幂等；</li>
+                <li>单纯矩阵的谱阵 $E_j$ 必为幂等阵。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>必为单纯矩阵；</li>
+                <li>$\operatorname{rank}(E)=\operatorname{tr}(E)$；</li>
+                <li>$\mathbb{C}^n=R(E)\dot{+}N(E)$ 且 $N(E)=R(I-E)$；</li>
+                <li>若再加 $E^H=E$ 则为正交投影阵。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">$\lambda$-矩阵相抵<br>&amp; 方阵相似</td>
               <td>$A(\lambda)\simeq B(\lambda)$ 指 $P(\lambda)A(\lambda)Q(\lambda)=B(\lambda)$（$P,Q$ 可逆）；$A\sim B$ 指 $P^{-1}AP=B$。</td>
-              <td>$A(\lambda)\simeq B(\lambda) \iff$ 同 Smith 标准形 $\iff$ 同不变因子 $\iff$ 同初等因子且秩相等；$A\sim B \iff \lambda I-A\simeq \lambda I-B \iff$ 同初等因子 $\iff$ 同 Jordan 形。</td>
-              <td>两矩阵均可对角化且特征多项式相同 $\implies$ 相似；单特征值 $\lambda_0$ 时各幂次 $\operatorname{rank}(A-\lambda_0 I)^k$ 相同 $\implies$ 相似。</td>
-              <td>相似矩阵的秩、迹、行列式、特征多项式、最小多项式、特征值及重数均相同（仅必要不充分）。</td>
+              <td><ol class="logic-list">
+                <li>$A(\lambda)\simeq B(\lambda) \iff$ 同 Smith 标准形 $\iff$ 同不变因子 $\iff$ 同初等因子且秩相等；</li>
+                <li>$A\sim B \iff \lambda I-A\simeq \lambda I-B \iff$ 同初等因子 $\iff$ 同 Jordan 形。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>两矩阵均可对角化且特征多项式相同 $\implies$ 相似；</li>
+                <li>单特征值 $\lambda_0$ 时，各幂次 $\operatorname{rank}(A-\lambda_0 I)^k$ 相同 $\implies$ 相似。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>相似矩阵的秩、迹、行列式相同；</li>
+                <li>特征多项式、最小多项式、特征值及重数均相同（均仅必要不充分）。</li>
+              </ol></td>
             </tr>
 
             <tr class="ch-band-row">
@@ -1279,37 +1452,86 @@ details[open] summary::before { content: "− "; }
             <tr>
               <td class="col-concept">向量范数 &amp;<br>矩阵范数</td>
               <td>向量范数满足正定、齐次、三角不等式；矩阵范数还须满足乘法相容性 $\|AB\|\le\|A\|\|B\|$。</td>
-              <td>$\|\cdot\|_M$ 与 $\|\cdot\|_V$ 相容 $\iff \forall A,x,\,\|Ax\|_V\le\|A\|_M\|x\|_V$；算子范数 $\|A\|=\max_{\|x\|_V=1}\|Ax\|_V$ 是最小相容矩阵范数。</td>
-              <td>$\|\cdot\|_1$（列和）、$\|\cdot\|_\infty$（行和）、$\|\cdot\|_2=\sqrt{\lambda_{\max}(A^H A)}$ 均为算子范数；$\|\cdot\|_F$ 为相容矩阵范数（非算子范数）。</td>
-              <td>有限维范数两两等价；$\forall$ 矩阵范数有 $\rho(A)\le\|A\|$，且 $\forall\varepsilon\gt 0\,\exists$ 范数使 $\|A\|\le\rho(A)+\varepsilon$；$\|\cdot\|_2,\|\cdot\|_F$ 酉不变。</td>
+              <td><ol class="logic-list">
+                <li>$\|\cdot\|_M$ 与 $\|\cdot\|_V$ 相容 $\iff \forall A,x,\,\|Ax\|_V\le\|A\|_M\|x\|_V$；</li>
+                <li>算子范数 $\|A\|=\max_{\|x\|_V=1}\|Ax\|_V$ 是最小相容矩阵范数。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$\|\cdot\|_1$（列和）、$\|\cdot\|_\infty$（行和）、$\|\cdot\|_2=\sqrt{\lambda_{\max}(A^H A)}$ 均为算子范数；</li>
+                <li>$\|\cdot\|_F$ 为相容矩阵范数（与 $\|\cdot\|_2$ 相容，非算子范数）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>有限维空间任意两范数等价；</li>
+                <li>$\forall$ 矩阵范数有 $\rho(A)\le\|A\|$；</li>
+                <li>$\forall\varepsilon\gt 0,\,\exists$ 范数使 $\|A\|\le\rho(A)+\varepsilon$；</li>
+                <li>$\|\cdot\|_2$ 与 $\|\cdot\|_F$ 具有酉不变性。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">$(I-A)$ 可逆<br>&amp; 盖尔圆</td>
               <td>行盖尔圆 $G_i=\{z:|z-a_{ii}|\le\sum_{j\neq i}|a_{ij}|\}$（列盖尔圆同理）。</td>
-              <td>$I-A$ 可逆 $\iff 1$ 不是 $A$ 的特征值。</td>
-              <td>$\exists$ 矩阵范数使 $\|A\|\lt 1 \implies I-A$ 可逆且 $\|(I-A)^{-1}\|\le\frac{1}{1-\|A\|}$；严格对角占优 $\implies A$ 可逆；$k$ 个圆构成孤立分支 $\implies$ 恰含 $k$ 个特征值。</td>
-              <td>$\sigma(A)\subseteq\left(\bigcup G_i^{\text{行}}\right)\cap\left(\bigcup G_j^{\text{列}}\right)$；对角相似缩放 $D^{-1}AD$ 保特征值但可改变圆半径以实现隔离。</td>
+              <td><ol class="logic-list">
+                <li>$I-A$ 可逆 $\iff 1$ 不是 $A$ 的特征值。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$\exists$ 矩阵范数使 $\|A\|\lt 1 \implies I-A$ 可逆且 $\|(I-A)^{-1}\|\le\frac{1}{1-\|A\|}$；</li>
+                <li>严格对角占优（$0$ 不在圆内）$\implies A$ 可逆；</li>
+                <li>$k$ 个盖尔圆构成孤立分支 $\implies$ 恰含 $k$ 个特征值。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$\sigma(A)\subseteq\left(\bigcup G_i^{\text{行}}\right)\cap\left(\bigcup G_j^{\text{列}}\right)$；</li>
+                <li>对角相似缩放 $D^{-1}AD$ 保特征值，可调节圆半径实现隔离。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">矩阵幂收敛<br>$A^k\to O$</td>
               <td>$k\to\infty$ 时 $A^k$ 逐元素趋于 $0$（等价于 $\|A^k\|\to 0$）。</td>
-              <td>$A^k\to O \iff \rho(A)\lt 1 \iff \exists$ 矩阵范数使 $\|A\|\lt 1$。</td>
-              <td>对任一常用矩阵范数（如 $1,\infty,2,F$ 范数）验证 $\|A\|\lt 1$ 即可直接判敛。</td>
-              <td>$A^k\to O \implies I-A$ 可逆且 Neumann 级数 $\sum_{k=0}^\infty A^k=(I-A)^{-1}$ 收敛；注意 $\|A\|\ge 1$ 不必发散（如幂零阵）。</td>
+              <td><ol class="logic-list">
+                <li>$\rho(A)\lt 1$；</li>
+                <li>$\exists$ 某矩阵范数使 $\|A\|\lt 1$。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>对任一常用矩阵范数（如 $1,\infty,2,F$ 范数）验证 $\|A\|\lt 1$ 即可直接判敛。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$I-A$ 必可逆；</li>
+                <li>Neumann 级数 $\sum_{k=0}^\infty A^k=(I-A)^{-1}$ 收敛；</li>
+                <li>注意 $\|A\|\ge 1$ 不必发散（如幂零阵）。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">矩阵幂级数<br>$\sum c_k A^k$</td>
               <td>部分和 $S_N=\sum_{k=0}^N c_k A^k$ 逐元素（或按范数）收敛。</td>
-              <td>收敛 $\iff$ 对每个特征值 $\lambda_i$，标量级数及其至 $s_i-1$ 阶导数在 $\lambda_i$ 处均收敛（$s_i$ 为 $\lambda_i$ 最大 Jordan 块阶数）。</td>
-              <td>$\rho(A)\lt R \implies$ 绝对收敛；$\rho(A)\gt R \implies$ 发散；临界 $\rho(A)=R$ 须逐特征值检验或回归定义。</td>
-              <td>收敛域内同一矩阵的幂级数可交换（$f(A)g(A)=g(A)f(A)$）；可逐项求导；$f(P^{-1}AP)=P^{-1}f(A)P$。</td>
+              <td><ol class="logic-list">
+                <li>对每个特征值 $\lambda_i$，标量级数及其至 $s_i-1$ 阶导数在 $\lambda_i$ 处均收敛（$s_i$ 为 $\lambda_i$ 最大 Jordan 块阶数）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$\rho(A)\lt R \implies$ 绝对收敛；</li>
+                <li>$\rho(A)\gt R \implies$ 发散；</li>
+                <li>临界 $\rho(A)=R$ 须逐特征值检验导数级数或回归定义。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>收敛域内同一矩阵的幂级数可交换（$f(A)g(A)=g(A)f(A)$）；</li>
+                <li>可逐项求导/积分；</li>
+                <li>$f(P^{-1}AP)=P^{-1}f(A)P$。</li>
+              </ol></td>
             </tr>
             <tr>
               <td class="col-concept">矩阵函数<br>$f(A),\,e^{At}$</td>
               <td>由收敛幂级数或谱上一致插值多项式 $p(A)$ 定义的矩阵值函数。</td>
-              <td>$f(A)=p(A) \iff p(\lambda)$ 与 $f(\lambda)$ 在 $A$ 的谱上一致（$\forall\lambda_i,\,0\le m\le s_i-1,\,p^{(m)}(\lambda_i)=f^{(m)}(\lambda_i)$）。</td>
-              <td>$AB=BA \implies e^{A+B}=e^A e^B$（反之不必然）；$A$ 单纯 $\implies f(A)=\sum f(\lambda_j)E_j$（Sylvester/拉格朗日公式）。</td>
-              <td>$e^A$ 恒可逆且 $(e^A)^{-1}=e^{-A}$；$\det(e^A)=e^{\operatorname{tr}(A)}$；$\frac{d}{dt}e^{At}=Ae^{At}=e^{At}A$；$f(A)$ 特征值为 $f(\lambda_i)$。</td>
+              <td><ol class="logic-list">
+                <li>$f(A)=p(A) \iff p(\lambda)$ 与 $f(\lambda)$ 在 $A$ 的谱上一致（$\forall\lambda_i,\,0\le m\le s_i-1,\,p^{(m)}(\lambda_i)=f^{(m)}(\lambda_i)$）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$AB=BA \implies e^{A+B}=e^A e^B$（反之不必然）；</li>
+                <li>$A$ 单纯 $\implies f(A)=\sum f(\lambda_j)E_j$（Sylvester/拉格朗日公式）。</li>
+              </ol></td>
+              <td><ol class="logic-list">
+                <li>$e^A$ 恒可逆且 $(e^A)^{-1}=e^{-A}$；</li>
+                <li>$\det(e^A)=e^{\operatorname{tr}(A)}$；</li>
+                <li>$\frac{d}{dt}e^{At}=Ae^{At}=e^{At}A$；</li>
+                <li>$f(A)$ 的特征值为 $f(\lambda_i)$。</li>
+              </ol></td>
             </tr>
           </tbody>
         </table>
