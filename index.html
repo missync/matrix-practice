@@ -612,6 +612,21 @@ details[open] summary::before { content: "− "; }
   .book-page { padding: 20px 16px; }
   .toc-grid { grid-template-columns: 1fr; }
 }
+
+.review-link { display:block; background:var(--teal-soft); color:var(--teal); padding:12px 16px; margin:0 0 20px; text-decoration:none; border-left:3px solid var(--teal); font-size:14px }
+.review-link:hover { text-decoration:underline }
+#quick-review { font-size:14px; line-height:1.75; overflow-wrap:anywhere }
+#quick-review summary { padding:12px; font-size:15px; color:var(--teal) }
+#quick-review summary span { display:block; font-weight:400; font-size:13px; color:var(--muted); margin-left:16px }
+#quick-review details[open] summary { background:var(--teal-soft) }
+#quick-review dl { margin:0 14px }
+#quick-review dl div { display:grid; grid-template-columns:9em 1fr; gap:12px; border-bottom:1px solid var(--line); padding:10px 0 }
+#quick-review dt { font-weight:600; color:var(--teal) }
+#quick-review dd { margin:0 }
+#quick-review a { display:inline-block; color:var(--teal); padding:10px 14px }
+#quick-review p { margin:0 0 12px }
+#quick-review button { font:inherit; color:var(--teal); background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:5px 12px; cursor:pointer }
+@media(max-width:700px) { #quick-review dl div { display:block } }
 </style>
 </head>
 <body class="book-mode">
@@ -640,6 +655,7 @@ details[open] summary::before { content: "− "; }
         <a class="sb-link" data-target="yearly-matrix" href="#yearly-matrix"><span class="sb-text">考点逐年对照表</span></a>
         <a class="sb-link" data-target="video-map" href="#video-map"><span class="sb-text">视频与 PPT 对应</span></a>
         <a class="sb-link" data-target="logic-summary" href="#logic-summary"><span class="sb-text">定义·充要·判定·性质</span></a>
+        <a class="sb-link" data-target="quick-review" href="#quick-review"><span class="sb-text">考前性质速查</span></a>
       </div>
       <div class="sb-group"><div class="sb-ch">第一章　线性空间引论</div><a class="sb-link" data-target="sec-1.01" data-tags="重点,易错" href="#sec-1.01"><span class="sb-id">1.01</span><span class="sb-text">线性空间与子空间判定</span></a><a class="sb-link" data-target="sec-1.02" data-tags="必考,易错" href="#sec-1.02"><span class="sb-id">1.02</span><span class="sb-text">基、维数、坐标与过渡矩阵</span></a><a class="sb-link" data-target="sec-1.03" data-tags="必考,重点" href="#sec-1.03"><span class="sb-id">1.03</span><span class="sb-text">子空间的交、和与维数定理</span></a><a class="sb-link" data-target="sec-1.04" data-tags="重点,易错" href="#sec-1.04"><span class="sb-id">1.04</span><span class="sb-text">内积空间、Hermite/正定阵与度量矩阵</span></a><a class="sb-link" data-target="sec-1.05" data-tags="重点,易错" href="#sec-1.05"><span class="sb-id">1.05</span><span class="sb-text">向量长度、Cauchy-Schwarz与Gram-Schmidt正交化</span></a><a class="sb-link" data-target="sec-1.06" data-tags="必考,易错" href="#sec-1.06"><span class="sb-id">1.06</span><span class="sb-text">直和分解、正交补与正交投影</span></a></div><div class="sb-group"><div class="sb-ch">第二章　线性映射与矩阵</div><a class="sb-link" data-target="sec-2.01" data-tags="必考,易错" href="#sec-2.01"><span class="sb-id">2.01</span><span class="sb-text">线性映射、核空间、值空间与亏加秩定理</span></a><a class="sb-link" data-target="sec-2.02" data-tags="必考,重点" href="#sec-2.02"><span class="sb-id">2.02</span><span class="sb-text">线性映射在基下的矩阵、相抵与相似</span></a><a class="sb-link" data-target="sec-2.03" data-tags="重点" href="#sec-2.03"><span class="sb-id">2.03</span><span class="sb-text">同构映射与异质空间维数（含差分方程）</span></a><a class="sb-link" data-target="sec-2.04" data-tags="必考,易错" href="#sec-2.04"><span class="sb-id">2.04</span><span class="sb-text">特征值、特征向量、代数重数与几何重数</span></a><a class="sb-link" data-target="sec-2.05" data-tags="必考,易错" href="#sec-2.05"><span class="sb-id">2.05</span><span class="sb-text">酉变换、酉/正交矩阵与Givens/Householder矩阵</span></a></div><div class="sb-group"><div class="sb-ch">第三章　矩阵分解</div><a class="sb-link" data-target="sec-3.01" data-tags="重点,易错" href="#sec-3.01"><span class="sb-id">3.01</span><span class="sb-text">相抵分解、左右逆与 $\operatorname{rank}(A^H A)=\operatorname{rank}(A)$</span></a><a class="sb-link" data-target="sec-3.02" data-tags="必考,重点" href="#sec-3.02"><span class="sb-id">3.02</span><span class="sb-text">满秩分解与矩阵方程 AXA=A</span></a><a class="sb-link" data-target="sec-3.03" data-tags="重点,边缘" href="#sec-3.03"><span class="sb-id">3.03</span><span class="sb-text">LU分解（明确不考）与 QR分解 / QR算法</span></a><a class="sb-link" data-target="sec-3.04" data-tags="必考,易错" href="#sec-3.04"><span class="sb-id">3.04</span><span class="sb-text">Schur分解、Hamilton-Cayley定理与最小多项式</span></a><a class="sb-link" data-target="sec-3.05" data-tags="必考,易错" href="#sec-3.05"><span class="sb-id">3.05</span><span class="sb-text">单纯矩阵、正交/酉相似对角化与正规矩阵</span></a><a class="sb-link" data-target="sec-3.06" data-tags="必考,重点" href="#sec-3.06"><span class="sb-id">3.06</span><span class="sb-text">谱分解、谱阵拉格朗日公式与幂等/正交投影阵</span></a><a class="sb-link" data-target="sec-3.07" data-tags="必考,易错" href="#sec-3.07"><span class="sb-id">3.07</span><span class="sb-text">$\lambda$-矩阵、Smith 标准形与三因子互化</span></a><a class="sb-link" data-target="sec-3.08" data-tags="必考,易错" href="#sec-3.08"><span class="sb-id">3.08</span><span class="sb-text">Jordan标准形、最小多项式与相似变换矩阵P</span></a></div><div class="sb-group"><div class="sb-ch">第四章　矩阵分析</div><a class="sb-link" data-target="sec-4.01" data-tags="重点,易错" href="#sec-4.01"><span class="sb-id">4.01</span><span class="sb-text">向量范数与有限维空间范数等价性</span></a><a class="sb-link" data-target="sec-4.02" data-tags="必考,易错" href="#sec-4.02"><span class="sb-id">4.02</span><span class="sb-text">矩阵范数与 Frobenius 范数</span></a><a class="sb-link" data-target="sec-4.03" data-tags="必考,易错" href="#sec-4.03"><span class="sb-id">4.03</span><span class="sb-text">相容范数、算子范数（列和/行和/谱范数）与 $(I-A)^{-1}$</span></a><a class="sb-link" data-target="sec-4.04" data-tags="重点,易错" href="#sec-4.04"><span class="sb-id">4.04</span><span class="sb-text">谱半径与矩阵范数的关系</span></a><a class="sb-link" data-target="sec-4.05" data-tags="必考,易错" href="#sec-4.05"><span class="sb-id">4.05</span><span class="sb-text">盖尔圆盘定理、孤立圆与相似对角缩放</span></a><a class="sb-link" data-target="sec-4.06" data-tags="必考,易错" href="#sec-4.06"><span class="sb-id">4.06</span><span class="sb-text">矩阵序列收敛与 $A^k\to O$ 充要条件</span></a><a class="sb-link" data-target="sec-4.07" data-tags="必考,易错" href="#sec-4.07"><span class="sb-id">4.07</span><span class="sb-text">矩阵级数、Abel 型定理（含临界 $\rho(A)=R$）与 Neumann 级数</span></a><a class="sb-link" data-target="sec-4.08" data-tags="必考,易错" href="#sec-4.08"><span class="sb-id">4.08</span><span class="sb-text">矩阵指数 $e^A$、可交换条件与含参矩阵函数 $e^{At}$</span></a><a class="sb-link" data-target="sec-4.09" data-tags="必考,易错" href="#sec-4.09"><span class="sb-id">4.09</span><span class="sb-text">矩阵函数计算：对角化/Jordan/Sylvester与谱上一致性方法</span></a></div>
     </aside>
@@ -655,6 +671,7 @@ details[open] summary::before { content: "− "; }
       <div class="toc-header">
         <h1>矩阵论 I · 考点与真题</h1>
       </div>
+      <a class="review-link" href="#quick-review"><strong>考前性质速查 →</strong>　行列式、迹、秩、AB=BA、Jordan 块等 9 组考点</a>
       <div class="toc-grid">
         <div class="toc-col">
             <div class="toc-group">
@@ -2076,6 +2093,124 @@ details[open] summary::before { content: "− "; }
     </section>
     
       
+    <section id="quick-review" class="book-page" data-page-title="考前性质速查">
+      <div class="book-running-head"><span>矩阵论 I</span><span>四章复习 · 09 组</span></div>
+      <h2 class="page-h2">考前性质速查</h2>
+      <p>填空先看 01–05 的公式与条件，证明重点看 03、06、07，计算分析看 08、09。章内题号对应学堂在线，年份对应北航期末真题。</p>
+      <button type="button" onclick="this.parentElement.querySelectorAll('details').forEach(d => d.open=true)">展开本页</button>
+      <button type="button" onclick="this.parentElement.querySelectorAll('details').forEach(d => d.open=false)">收起本页</button>
+      <details open>
+        <summary>01　行列式与伴随矩阵<span>先看能否化成三角阵，或直接读出特征值。</span></summary>
+        <dl>
+          <div><dt>三阶展开</dt><dd>按第一行展开为 a(ei−fh)−b(di−fg)+c(dh−eg)，三行依次为 (a,b,c)、(d,e,f)、(g,h,i)。</dd></div>
+          <div><dt>初等行变换</dt><dd>交换两行变号，某行乘 k 则行列式乘 k，某行加另一行的倍数不变。列变换同理。</dd></div>
+          <div><dt>方阵运算</dt><dd>det(AB)=det A det B，det(kA)=kⁿ det A，det(Aᵀ)=det A。可逆时 det(A⁻¹)=1/det A。</dd></div>
+          <div><dt>用特征值</dt><dd>det A=∏λᵢ，det(A+tI)=∏(λᵢ+t)。按代数重数计，无需对角化。分块三角阵的行列式等于各方形对角块行列式之积。</dd></div>
+          <div><dt>经典伴随</dt><dd>adj(A) 是代数余子式矩阵的转置。A adj(A)=det(A)I。对 n≥2，若秩依次为 n、n−1、≤n−2，则伴随矩阵的秩依次为 n、1、0。</dd></div>
+          <div><dt>第二章 22 题</dt><dd>若 A 幂零，则 det(I+A)=1。切勿把 det(A+B) 拆成两项行列式之和。</dd></div>
+        </dl>
+        <a href="#sec-2.04">练习 2.04 · 特征值 →</a>
+      </details>
+      <details>
+        <summary>02　迹与共轭转置<span>看到乘积的迹，先循环换位，尝试凑出平方和。</span></summary>
+        <dl>
+          <div><dt>迹的计算</dt><dd>tr A=∑aᵢᵢ=∑λᵢ，tr(aA+bB)=a tr A+b tr B。tr(Aᵏ)=∑λᵢᵏ，一般不等于 (tr A)ᵏ。</dd></div>
+          <div><dt>循环换位</dt><dd>tr(AB)=tr(BA)，即使 A、B 是相容的长方阵也成立。tr(ABC)=tr(BCA)=tr(CAB)，不能随意交换相邻因子。</dd></div>
+          <div><dt>共轭转置</dt><dd>Aᴴ 是转置后逐项共轭。(AB)ᴴ=BᴴAᴴ，tr(Aᴴ) 等于 tr A 的共轭。可用标量 i 排除复线性，(iA)ᴴ=−iAᴴ。</dd></div>
+          <div><dt>平方和</dt><dd>tr(AᴴA)=∑|aᵢⱼ|²=‖A‖²<sub>F</sub>。因此 tr(AᴴA)=0 就有 A=0，但 tr A=0 不够。</dd></div>
+          <div><dt>第一章 27 题</dt><dd>若 A、B 均为 Hermite 半正定阵，令 C=A<sup>1/2</sup>B<sup>1/2</sup>。则 tr(AB)=tr(CᴴC)。若迹为零，则 C=0，从而 AB=A<sup>1/2</sup>CB<sup>1/2</sup>=0。</dd></div>
+        </dl>
+        <a href="#sec-1.04">练习 1.04 · 内积与正定阵 →</a>
+      </details>
+      <details>
+        <summary>03　四个基本子空间与秩<span>设 A 为 m×n 矩阵，秩为 r。先分清向量属于输入端还是输出端。</span></summary>
+        <dl>
+          <div><dt>输入端 n 维</dt><dd>核 N(A) 由 Ax=0 的解组成，维数 n−r。其正交补 R(Aᴴ) 维数为 r。</dd></div>
+          <div><dt>输出端 m 维</dt><dd>像 R(A) 由列向量张成，维数 r。其正交补 N(Aᴴ) 维数为 m−r。Ax=b 有解等价于 b∈R(A)。</dd></div>
+          <div><dt>求基</dt><dd>解齐次方程求核。行化简后记下主元列号，再回到原矩阵取对应列作像的基。多项式可先用系数列表示，最后还原。</dd></div>
+          <div><dt>交空间与直和</dt><dd>若 U、W 的基按列排成 C、D，解 Cu−Dv=0，把解映回 Cu 就得到交空间。dim(U+W)=dim U+dim W−dim(U∩W)。交空间只有零向量时，和为直和。</dd></div>
+          <div><dt>乘积的秩</dt><dd>R(AB)⊆R(A)，N(B)⊆N(AB)。若中间维数为 n，则 r(A)+r(B)−n≤r(AB)≤min{r(A),r(B)}。</dd></div>
+          <div><dt>第二章 33 题</dt><dd>r(B)−r(AB)=dim[R(B)∩N(A)]。把 A 的定义域限制在 R(B) 后用亏加秩定理。以 BC 替换 B，交空间只会缩小。 因此 r(ABC)≥r(AB)+r(BC)−r(B)。</dd></div>
+          <div><dt>秩何时不变</dt><dd>若 r(Aᵏ)=r(Aᵏ⁺¹)，两像空间已相等，再作用 A 仍相等。又因 xᴴAᴴAx=‖Ax‖₂²，故 N(AᴴA)=N(A)，两矩阵秩相同。</dd></div>
+        </dl>
+        <a href="#sec-2.01">练习 2.01 · 核与像 →</a>
+      </details>
+      <details>
+        <summary>04　基、坐标与四种矩阵关系<span>令新基等于旧基右乘 P，则旧坐标等于 P 乘新坐标。</span></summary>
+        <dl>
+          <div><dt>变换矩阵</dt><dd>T(α)=αA 表示第 j 列是 T(αⱼ) 的坐标。若 x=αc，则 T(x)=αAc，输出坐标是 Ac。基的像线性无关 ⇔ 单射，张成陪域 ⇔ 满射，构成陪域的基 ⇔ 双射。</dd></div>
+          <div><dt>2025 年 1 月 · 三</dt><dd>求变换矩阵先逐个算基的像，再按指定基展开。若在一般基下算内积，度量矩阵随基变为 PᴴGP。要让新基标准正交，可反解 G=(P⁻¹)ᴴP⁻¹。</dd></div>
+          <div><dt>相抵</dt><dd>B=Q⁻¹AP。输入基、输出基分别换，P、Q 可独立选。两矩阵相抵当且仅当同型且同秩。</dd></div>
+          <div><dt>相似</dt><dd>B=P⁻¹AP。同一变换的输入、输出用同一组新基。秩、迹、行列式和特征值保持不变。在复数域上，相似 ⇔ Jordan 块完全相同（可换序）。</dd></div>
+          <div><dt>酉相似</dt><dd>B=UᴴAU，UᴴU=I。标准正交基之间换基还保持正规性、谱范数与 F 范数。两正规阵酉相似当且仅当特征值按重数相同。</dd></div>
+          <div><dt>合同</dt><dd>实二次型换基得 PᵀAP，复 Hermite 型得 PᴴAP。同阶实对称阵或 Hermite 阵在相应合同下由正、负惯性指数分类。特征值可以改变。</dd></div>
+          <div><dt>第二章 41 题</dt><dd>实内积在一般基下写成 cᵀGd。正交变换满足 AᵀGA=G。标准正交基下 G=I，公式化为 AᵀA=I。</dd></div>
+        </dl>
+        <a href="#sec-2.02">练习 2.02 · 换基 →</a>
+      </details>
+      <details>
+        <summary>05　复内积、正规性与正定性<span>复数域先检查共轭。以下内积按课件约定对第一变量线性。</span></summary>
+        <dl>
+          <div><dt>内积与长度</dt><dd>(x,y)=yᴴx，(x,ky)=k̄(x,y)，‖x‖₂²=xᴴx。例 x=(1,i)ᵀ，xᵀx=0 而 xᴴx=2。</dd></div>
+          <div><dt>共轭易错点</dt><dd>实阵的非实特征值成共轭对。复对称 Aᵀ=A 不保证实谱，例如 iI。Hermite 条件是 Aᴴ=A。</dd></div>
+          <div><dt>2026 年 1 月 · 三</dt><dd>正交化时从 v 中减去各个 (v,qᵢ)qᵢ，再除以剩余向量的长度。这里 qᵢ 是已得到的单位正交向量，函数内积按题给积分算。</dd></div>
+          <div><dt>正规矩阵</dt><dd>AᴴA=AAᴴ 当且仅当 A 可酉相似对角化。不同特征值的特征子空间正交，同一子空间内可用 Schmidt 正交化。</dd></div>
+          <div><dt>特征值速判</dt><dd>Hermite 阵特征值全实，反 Hermite 阵特征值实部为零，酉矩阵特征值模为 1。反推这些类型时还需正规性。</dd></div>
+          <div><dt>正定与半正定</dt><dd>对 Hermite 阵，正定等价于特征值全正，也等价于顺序主子式全正。半正定等价于特征值全非负，或所有主子式非负。</dd></div>
+          <div><dt>为什么可逆</dt><dd>若 A 正定而 Ax=0，则 xᴴAx=0 迫使 x=0。若 Ax=λx 且 x≠0，则 λ=(xᴴAx)/(xᴴx)>0。</dd></div>
+          <div><dt>第二章 34 题</dt><dd>平面旋转 90° 的矩阵满足 AᵀA=AAᵀ=I，却有 Aᵀ=−A。它的特征值为 ±i，在复数域可酉对角化，在实数域不能对角化。</dd></div>
+        </dl>
+        <a href="#sec-3.05">练习 3.05 · 正规矩阵 →</a>
+      </details>
+      <details>
+        <summary>06　看到 AB=BA，先作用在特征向量上<span>第二章 35 题的关键是证明 B 保持 A 的每个特征子空间。</span></summary>
+        <dl>
+          <div><dt>何时能换序</dt><dd>B 是 A 的多项式、两阵能同时对角化，任一条件都够。若 A=diag(λᵢ)，则 AB=BA ⇔ 对所有 i,j 有 (λᵢ−λⱼ)bᵢⱼ=0。</dd></div>
+          <div><dt>怎么证明</dt><dd>若 Ax=λx，则 A(Bx)=B(Ax)=λBx。因此 Bx 仍在 Eλ 中，可能为零。把 B 限制在非零的 Eλ 上，复数域中可取到特征向量，它也是 A 的特征向量。</dd></div>
+          <div><dt>何时共用一组基</dt><dd>若 A 有 n 个互异特征值，则各 Eλ 都是一维，B 在 A 的特征基下也对角化。一般地，两阵都可对角化时，可同时对角化 ⇔ 可交换。</dd></div>
+          <div><dt>不要多推一步</dt><dd>取 A=I，B 为二阶非零幂零 Jordan 块。两者可交换，B 却不能对角化。若 A 与所有可逆矩阵都可交换，则 A 是数量矩阵 cI。</dd></div>
+          <div><dt>乘积与指数</dt><dd>A、B 都是 Hermite 阵时，(AB)ᴴ=BA，故 AB 是 Hermite 阵 ⇔ AB=BA。可交换时可用二项式展开，也有 e<sup>A+B</sup>=e<sup>A</sup>e<sup>B</sup>。</dd></div>
+        </dl>
+        <a href="#sec-4.08">练习 4.08 · 矩阵指数 →</a>
+      </details>
+      <details>
+        <summary>07　幂等、幂零与对合<span>先把 Ax=λx 代入幂关系，得可能的特征值。再看零化多项式有无重根。</span></summary>
+        <dl>
+          <div><dt>幂等 A²=A</dt><dd>正整数次幂均为 A。谱只可能含 0、1，可对角化。若秩为 r，则 tr A=r，det(A+2I)=3<sup>r</sup>2<sup>n−r</sup>。这就是第二章 18 题。</dd></div>
+          <div><dt>2026 年 1 月 · 七</dt><dd>x=Ax+(I−A)x。第一项在 R(A)，第二项被 A 消为零。A 在像上恒等，在核上为零，故交集只有零，且 R(I−A)=N(A)。再有 Aᴴ=A 时，两部分正交。</dd></div>
+          <div><dt>同像还是同核</dt><dd>设 E、F 幂等。同像 ⇔ EF=F 且 FE=E。同核 ⇔ EF=E 且 FE=F。前者用 E 在像上恒等，后者用 x−Fx 属于 F 的核。</dd></div>
+          <div><dt>幂零 Aᵖ=0</dt><dd>特征值全零，迹与行列式均为零。若能对角化，只能相似于零阵，从而 A=0。有限求和给出 (I−A)⁻¹=I+A+…+A<sup>p−1</sup>。</dd></div>
+          <div><dt>对合 A²=I</dt><dd>A⁻¹=A，偶次幂为 I，奇次幂为 A。特征值只能为 ±1，可对角化。两投影 (I+A)/2 和 (I−A)/2 分别取出两个特征分量。</dd></div>
+          <div><dt>第二章 32 题</dt><dd>若 A²=kA 且 k≠0，则 A/k 幂等。若 k=0 则变为幂零情形，结论可能反转。</dd></div>
+        </dl>
+        <a href="#sec-3.06">练习 3.06 · 投影 →</a>
+      </details>
+      <details>
+        <summary>08　Jordan 块、最小多项式与降幂<span>同一个特征值下，块数看几何重数，块的总阶数看代数重数，最大块看最小多项式。</span></summary>
+        <dl>
+          <div><dt>从秩读块数</dt><dd>令 dₖ=n−r((A−λI)ᵏ)，d₀=0。d₁ 是线性无关特征向量的最大个数，dₖ−dₖ₋₁ 是阶数至少为 k 的块数。</dd></div>
+          <div><dt>初等因子</dt><dd>每个 k 阶块对应 (t−λ)ᵏ。全部相乘为特征多项式。要同时消去所有块，只需取各块最小多项式的最小公倍式，因此同根取最高指数。</dd></div>
+          <div><dt>单纯矩阵</dt><dd>在复数域，可对角化 ⇔ 每个初等因子均为一次 ⇔ 最小多项式无重根。例：同根的块阶数分别为 (2,2) 与 (2,1,1)，特征及最小多项式分别相同，块数不同，故不相似。</dd></div>
+          <div><dt>2025 年 1 月 · 四</dt><dd>若 A 可对角化，令 Pᵢ 为各不同特征值的谱投影，则 A¹⁰⁰=∑λᵢ¹⁰⁰Pᵢ。正规阵可用对应标准正交特征向量组成 Qᵢ，取 Pᵢ=QᵢQᵢᴴ。</dd></div>
+          <div><dt>重根怎么代</dt><dd>若 (A−I)²(A+I)=0，令 xⁿ 除以 (x−1)²(x+1) 的余式为 r=ax²+bx+c。差含 (x−1)²，故 r(1)=1、r′(1)=n，另有 r(−1)=(−1)ⁿ。n=4 得 A⁴=2A²−I。</dd></div>
+          <div><dt>2026 年 1 月 · 六</dt><dd>若 J=λI+N 且 N³=0，则 e<sup>tJ</sup>=e<sup>tλ</sup>(I+tN+t²N²/2)。若 A=PJP⁻¹，两侧乘回 P、P⁻¹。任意方阵都满足 det(e<sup>A</sup>)=e<sup>tr A</sup>。</dd></div>
+        </dl>
+        <a href="#sec-3.08">练习 3.08 · Jordan 标准形 →</a>
+      </details>
+      <details>
+        <summary>09　范数、级数与盖尔圆盘<span>估计逆矩阵用几何级数。数特征值时先看圆盘是否分离。</span></summary>
+        <dl>
+          <div><dt>范数速算</dt><dd>诱导 1 范数取最大绝对列和，∞ 范数取最大绝对行和，2 范数取最大奇异值。F 范数是所有元素模平方和的平方根。</dd></div>
+          <div><dt>谱半径</dt><dd>ρ(A)=max|λᵢ|≤‖A‖₂，正规阵取等。例：二阶矩阵仅右上角为 3，其谱半径是 0，2 范数是 3。</dd></div>
+          <div><dt>收敛判定</dt><dd>Aᵏ→0 ⇔ ρ(A)＜1 ⇔ ∑<sub>k≥0</sub>Aᵏ 收敛。用 I−A 乘部分和，得到 I−A<sup>k+1</sup>，故级数和为 (I−A)⁻¹。</dd></div>
+          <div><dt>2025 年 1 月 · 六</dt><dd>若次乘性范数满足 ‖A‖＜1，由逆矩阵级数逐项估计得 ‖(I−A)⁻¹‖≤‖I‖/(1−‖A‖)。诱导范数下 ‖I‖=1，F 范数下是 √n。</dd></div>
+          <div><dt>2026 年 1 月 · 四</dt><dd>行圆盘以 aᵢᵢ 为圆心，半径为该行非对角元模之和。若 k 个圆盘组成的区域与其余圆盘分离，区域内恰有 k 个特征值，按重数计。可用正对角 D 作 D⁻¹AD，把 aᵢⱼ 改成 aᵢⱼdⱼ/dᵢ。</dd></div>
+          <div><dt>2025 年春 · 四</dt><dd>实矩阵的各行圆盘若两两分离，每盘只有一个特征值。非实根和共轭根必落在同一盘，矛盾。故有 n 个互异实根。</dd></div>
+        </dl>
+        <a href="#sec-4.05">练习 4.05 · 盖尔圆盘 →</a>
+      </details>
+    </section>
+
         <article id="sec-1.01" class="kp-section book-page" data-page-title="1.01 线性空间与子空间判定" data-tags="重点,易错">
           <div class="book-running-head">
             <span>第一章 · 线性空间引论</span>
